@@ -1,7 +1,7 @@
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const page=document.body.dataset.page;
 const NAV=[["index.html","Gate","home"],["leadership.html","Supreme Command","lead"],["hall.html","The Roster","hall"]];
-$("#nav").innerHTML=`<a class="logo" href="index.html"><i class="c"></i><i class="t"></i><i class="s"></i><b>SGI</b></a><nav>${NAV.map(n=>`<a href="${n[0]}" class="${n[2]==page?"on":""}">${n[1]}</a>`).join("")}</nav>`;
+$("#nav").innerHTML=`<a class="logo" href="index.html"><i class="c"></i><i class="t"></i><i class="s"></i><b>Squid Game International</b></a><nav>${NAV.map(n=>`<a href="${n[0]}" class="${n[2]==page?"on":""}">${n[1]}</a>`).join("")}</nav>`;
 $("#foot").innerHTML=`<p>Squid Game International Hall of Fame. Since 2021.</p><p class="dim">Every name here helped build the game.</p>`;
 const ov=document.createElement("div");ov.className="ov";document.body.append(ov);
 addEventListener("pageshow",()=>ov.classList.remove("go"));
