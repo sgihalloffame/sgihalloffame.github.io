@@ -65,3 +65,22 @@ blockquote{margin:14px 0;padding-left:16px;border-left:3px solid var(--pink);fon
 :focus-visible{outline:2px solid var(--teal);outline-offset:3px}
 @media(max-width:640px){nav a{font-size:.78rem}.logo b{display:none}.shape{opacity:.35}.big{flex-direction:column}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+.pers{color:var(--teal);margin-right:6px}
+.kh{min-height:92vh;display:grid;align-content:center;position:relative;overflow:hidden}
+.kh .big001{position:absolute;right:-2vw;top:50%;translate:0 -50%;font:clamp(14rem,48vw,42rem)/1 var(--d);-webkit-text-stroke:3px var(--pink);color:transparent;opacity:.5;animation:in 1.4s both cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.kh h1{font-size:clamp(3.4rem,12vw,9rem);position:relative;animation:in 1s both cubic-bezier(.2,.8,.2,1)}
+.kh .ub{font:clamp(1.6rem,4vw,3rem) var(--d);color:var(--pink);margin-top:14px;animation:in 1s .35s both}
+.kh p{margin-top:20px;position:relative;animation:in 1s .55s both}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:40px 0}
+.facts div{background:var(--bg2);padding:20px;border-top:4px solid var(--teal)}.facts b{display:block;color:var(--dim);font-size:.85rem;font-weight:600}
+.facts span{font:1.5rem var(--d)}
+.two{display:grid;grid-template-columns:1fr 1.3fr;gap:clamp(20px,5vw,70px);align-items:start}
+.two h2{font-size:clamp(2.2rem,5vw,3.6rem);position:sticky;top:90px}
+.tl{position:relative;padding-left:34px;margin-top:20px}
+.tl:before,#tlfill{content:"";position:absolute;left:6px;top:0;width:3px;background:#2a2a33;height:100%}
+#tlfill{background:var(--pink);height:0;z-index:1}
+.tl article{position:relative;margin-bottom:46px}
+.tl article:before{content:"";position:absolute;left:-36px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--pink);z-index:2}
+.tl time{font:1.1rem var(--d);color:var(--teal);letter-spacing:.04em}.tl h3{font-size:1.7rem;margin:4px 0 6px}
+#words blockquote{background:var(--bg2);padding:20px;margin:12px 0}
+@media(max-width:760px){.two{grid-template-columns:1fr}.two h2{position:static}}

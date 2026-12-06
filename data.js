@@ -24,8 +24,8 @@ const ROSTER=[
 ["Officer","d3ltacore / Henrycaliby12346","Dec 2024 – 2026","Justice HiCom, TMP Overseer and TMP Head under Thomas"],
 ["Officer","SKYRAIDER27494","2021 – 2025","TMP 1IC, Justice Overseer"],
 ["Officer","Sinnoxero","2021 – 2025","TMP 1IC. Rangers codex, reworked TMP, created community departments","some people just need a good pistol whipping"],
-["Officer","StratTheFatRag","2021 – 2025","Blacklist Department 1IC"],
-["Officer","krachaelSG","2021 – 2026","Charisma. Studies film"],
+["Officer","StratTheFatRag","2021 – 2025","Blacklist Department 1IC. Studies film"],
+["Officer","krachaelSG","2021 – 2026","Officer"],
 ["Officer","Brashium","2021 – 2025","Officer"],
 ["Officer","ZombieBuster95","2021 – 2025","Officer"],
 ["Officer","XV4BT","2021 – 2025","Justice Overseer"],
@@ -108,3 +108,24 @@ const ROSTER=[
 ["Soldier","k_rivoc","2025","Rangers Officer. Most successful RG raid leader, wins against VAK and other first world clans"],
 ["Soldier","Nutalott","2025","Rangers Officer. Most successful RG raid leader, wins against VAK and other first world clans"]
 ];
+
+// Personality column, keyed by name / username
+const PERS={
+"Kayocletian":"Both feared and respected. He does not suffer fools gladly and delivers results, leading with a tough love philosophy that mixes mentorship with a disciplinarian's edge. He puts particular emphasis on each member's growth and on skills people carry with them for life.",
+"IgorIgortoto":"Level-headed and pragmatic. Calm under pressure, humble, quietly dependable, and always puts SGI ahead of ego.",
+"Thomas":"Steady, approachable and deeply perceptive, with a maturity and self-awareness he brought with him on day one.",
+"Val":"No-nonsense and strict. The strictest SCOM member to date, feared by High Command and regular members alike. Vodka enthusiast.",
+"Faevynl":"Warm, humble and quietly strong. Leads with positivity and good faith, and makes everyone feel valued.",
+"StratTheFatRag":"Charisma",
+"Warklazer":"Highly professional demeanor. Does not mess around.",
+"charlie1770":"Kind, helpful, and always striving to reach his goals",
+"Winterbust":"Kind, friendly, always down for a drink",
+"aaron_cavia":"Still a troll, but turning things around",
+"Flynnbo2010":"Strict divisional SCOM member. A relatable guy",
+"squidgameisleukSG":"A great guy who tends to troll sometimes",
+"couragebust":"Likes to joke, though the jokes are too much sometimes",
+"YuriBoutToBeCool":"Very dedicated and professional",
+"AnnoyingHavoc (DevFromUii)":"Chatty, funny, likes to help and mentor, and relatable",
+"CodedKurt / PeterHacke":"Kind and helping, yet strict and disciplined",
+"Instinctbust":"Competitive, kind"
+};
