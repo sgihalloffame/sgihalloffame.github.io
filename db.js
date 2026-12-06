@@ -1,5 +1,5 @@
 const sb=(typeof CONFIG!=="undefined"&&CONFIG.url&&window.supabase)?supabase.createClient(CONFIG.url,CONFIG.key):null;
-const signIn=()=>sb.auth.signInWithOAuth({provider:"discord",options:{scopes:"identify guilds.members.read",redirectTo:new URL("admin.html",location.href).href}});
+const signIn=()=>sb.auth.signInWithOAuth({provider:"discord",options:{redirectTo:new URL("admin.html",location.href).href}});
 async function loadData(){
  if(!sb)return;
  try{

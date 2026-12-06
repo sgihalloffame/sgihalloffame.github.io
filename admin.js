@@ -5,13 +5,11 @@ const app=$("#app");
 async function start(){
  if(!sb){app.innerHTML="<p>Fill in config.js with your Supabase URL and key first.</p>";return}
  const {data:{session}}=await sb.auth.getSession();
- if(!session){app.innerHTML='<p>Sign in with the Discord account that is in the server.</p><p style="margin-top:14px"><button class="btn" id="in">Sign in with Discord</button></p>';$("#in").onclick=signIn;return}
- if(session.provider_token)await sb.functions.invoke("sync-roles",{body:{discord_token:session.provider_token}});
- const {data:p}=await sb.from("profiles").select("name,level").eq("id",session.user.id).maybeSingle();
- me=p||{level:"none"};
+ if(!session){app.innerHTML='<p>Sign in with your Discord account.</p><p style="margin-top:14px"><button class="btn" id="in">Sign in with Discord</button></p>';$("#in").onclick=signIn;return}
+ const {data:p}=await sb.rpc("my_access");me=p&&p.level?p:{level:"none"};
  $("#who").innerHTML=`Signed in as ${esc(me.name||"unknown")} (${me.level}). <a href="#" id="so">Sign out</a>`;
  $("#so").onclick=async e=>{e.preventDefault();await sb.auth.signOut();location.reload()};
- if(!["admin","editor"].includes(me.level)){app.innerHTML="<p>You're signed in, but none of your server roles have edit access.</p>";return}
+ if(!["admin","editor"].includes(me.level)){app.innerHTML="<p>You're signed in, but your Discord account isn't on the editor list.</p>";return}
  shell();show();
 }
 function shell(){
@@ -22,8 +20,8 @@ async function show(){
  $$("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t==tab));
  const pane=$("#pane");pane.innerHTML="Loading...";
  if(tab=="log"){
-  const {data,error}=await sb.from("edit_log").select("at,tbl,action,old,new,profiles(name)").order("at",{ascending:false}).limit(60);
-  pane.innerHTML=error?esc(error.message):"<ul id='list'>"+data.map(l=>{const r=l.new||l.old||{};return `<li style="padding:10px 8px"><b>${esc(l.profiles?.name||"someone")}</b> ${esc(l.action.toLowerCase())} ${esc(l.tbl)}: ${esc(r.name||r.title||"")} <span class="dim">${new Date(l.at).toLocaleString()}</span></li>`}).join("")+"</ul>";
+  const {data,error}=await sb.from("edit_log").select("at,tbl,action,old,new,who").order("at",{ascending:false}).limit(60);
+  pane.innerHTML=error?esc(error.message):"<ul id='list'>"+data.map(l=>{const r=l.new||l.old||{};return `<li style="padding:10px 8px"><b>${esc(l.who||"someone")}</b> ${esc(l.action.toLowerCase())} ${esc(l.tbl)}: ${esc(r.name||r.title||"")} <span class="dim">${new Date(l.at).toLocaleString()}</span></li>`}).join("")+"</ul>";
   return}
  const {data,error}=await sb.from(tab).select("*").order("sort").order("id");
  if(error){pane.innerHTML=esc(error.message);return}
