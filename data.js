@@ -1,5 +1,5 @@
 const RANKS=["Owner","Founder","Frontman","Host","Officer","Head Developer","Commander","Director","Coordinator","Developer","Supervisor","Manager","Ambassador","Advisor","Soldier"];
-const LEAD=[
+let LEAD=[
 {name:"Kayocletian",rank:"Owner",yrs:"2021 – Current",role:"Owner, Frontman",bio:"Led the group to success after its acquisition. He founded TMP, JDpt and Rangers in 2021, the Development department in 2022 and Sentry in 2025, and still oversees them actively. Feared and respected, he is known for tough love, mentorship and results, and for putting each member's growth first.",quote:"Ubique",rl:"Former Canadian Armed Forces, currently a Machinist",by:"Thomas"},
 {name:"IgorIgortoto",alts:"AresUndesires",rank:"Frontman",yrs:"2021 – 2026",role:"Rangers Overseer, Frontman, Developer, April's Resistance Liberator",bio:"Started from humble beginnings using SGI to learn English and rose to Frontman, leading the group effectively while Kayocletian was in basic training. Level-headed, pragmatic and quietly dependable, he has been the Frontman's fire-and-forget solution to problems of every size.",quote:"Anonymity is a drug",by:"Kayocletian"},
 {name:"Thomas",alts:"th0m4xs",rank:"Host",yrs:"Dec 31 2024 – 2026",role:"Host (SGI 2IC), TMP Director, Founder and first Chairman of the Board of Directors, Overseer of Operations",bio:"The Frontman's right hand. Stabilised TMP after the failed coup, rose to Host, founded the Board of Directors and reformed TMP into a pipeline that produced several generations of High Command. Steady, approachable and perceptive, he was the foundation the Supreme Command needed.",quote:"He who licks the boot will come to feel its heel.",rl:"Studying political science at university",by:"Kayocletian"},
@@ -8,7 +8,7 @@ const LEAD=[
 {name:"Faevynl",rank:"Saleswoman",yrs:"2022 – 2026",role:"SCOM, youngest SCOM member",bio:"Warmth, humility and quiet strength of will in every domain she enters. She leads with positivity and good faith, has inherited the best of SCOM and little of the worst, and is looked upon proudly by her superiors for communicating exactly what SGI embodies.",quote:"no life, all bro do is eat, sleep and play game",by:"Kayocletian"}
 ];
 // [rank, username, years, role, quote]
-const ROSTER=[
+let ROSTER=[
 ["Founder","Cerotloveskittens","2021","Founder, Owner for 16 days (Sept 23 – Oct 8 2021)"],
 ["Owner","Relentless_Squad / Qxshio","2021","Owner for 17 days (Oct 8 – Oct 24 2021). Gave the group to Kayocletian and was mentored by him"],
 ["Host","Mind_Noted","2021 – 2025","Former SCOM"],
@@ -110,7 +110,7 @@ const ROSTER=[
 ];
 
 // Personality column, keyed by name / username
-const PERS={
+let PERS={
 "Kayocletian":"Both feared and respected. He does not suffer fools gladly and delivers results, leading with a tough love philosophy that mixes mentorship with a disciplinarian's edge. He puts particular emphasis on each member's growth and on skills people carry with them for life.",
 "IgorIgortoto":"Level-headed and pragmatic. Calm under pressure, humble, quietly dependable, and always puts SGI ahead of ego.",
 "Thomas":"Steady, approachable and deeply perceptive, with a maturity and self-awareness he brought with him on day one.",
@@ -129,3 +129,13 @@ const PERS={
 "CodedKurt / PeterHacke":"Kind and helping, yet strict and disciplined",
 "Instinctbust":"Competitive, kind"
 };
+
+let TIMELINE=[
+{label:"Sept 23 – Oct 8, 2021",title:"Cerotloveskittens founds the group",body:"The founder owns it for just 16 days."},
+{label:"Oct 8 – Oct 24, 2021",title:"Relentless_Squad takes over",body:"Owner for 17 days. Relentless_Squad planned to sell the group to LuciferSG, its first Host, but Kayo convinced him otherwise for the sake of the group's future."},
+{label:"Late 2021",title:"Kayo takes the group",body:"He is mentored by Relentless_Squad, then takes over and founds TMP, JDpt and Rangers the same year."},
+{label:"2022",title:"The Development department",body:"Kayo founds the Development department."},
+{label:"While Kayo was in basic training",title:"Igor holds the line",body:"Kayo stays in contact, and Igor leads the group effectively as Frontman while he is away."},
+{label:"Dec 2024",title:"Season 2 begins",body:"Thomas rises to Host, founds the Board of Directors and reforms TMP."},
+{label:"2025",title:"Sentry is founded",body:"Kayo founds Sentry, and revamps TMP alongside Faevynl and Shototodoroko123 with a focus on education and learning from mistakes."},
+{label:"Today",title:"Still overseeing it all",body:"He still actively oversees the departments and divisions he founded."}];

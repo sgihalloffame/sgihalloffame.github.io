@@ -67,3 +67,8 @@ blockquote{margin:12px 0;padding-left:14px;border-left:3px solid currentColor;fo
 @media(max-width:720px){.hero,.two{grid-template-columns:1fr}.invs{height:300px;margin-bottom:20px}.file{grid-template-columns:1fr;gap:14px;padding:22px}.patch{width:100px;height:80px}
 .row{grid-template-columns:76px 1fr 100px}.row .yr{display:none}.det{padding-left:92px}#ranks a{--st:8px}.facts div{grid-template-columns:1fr;gap:2px}.kh .patch{width:90px;height:90px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#f{display:grid;gap:14px;max-width:640px}#f label{display:grid;gap:4px;font-weight:700;font-size:.9rem}
+#f input:not([type=checkbox]),#f textarea,#f select{font:inherit;padding:9px 10px;background:var(--paper2);border:2px solid transparent;color:var(--ink);border-radius:3px}
+#f input:focus,#f textarea:focus,#f select:focus{outline:0;border-color:var(--pink)}#f .chk{display:flex;gap:8px;align-items:center}
+.acts{display:flex;gap:14px;align-items:center;margin-top:6px}.acts button:not(.btn){background:0;border:0;font:700 1rem var(--b);cursor:pointer;text-decoration:underline}
+.btn{border:0;font:700 1rem var(--b);cursor:pointer}

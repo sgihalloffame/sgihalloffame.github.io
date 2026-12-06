@@ -1,6 +1,6 @@
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const page=document.body.dataset.page;
-const NAV=[["index.html","Home","home"],["leadership.html","Supreme Command","lead"],["kayo.html","Kayocletian","kayo"],["hall.html","Roster","hall"]];
+const NAV=[["index.html","Home","home"],["leadership.html","Supreme Command","lead"],["kayo.html","Kayocletian","kayo"],["hall.html","Roster","hall"],["admin.html","Admin","admin"]];
 $("#nav").innerHTML=`<a class="logo" href="index.html">SGI Hall of Fame</a><nav>${NAV.map(n=>`<a href="${n[0]}" class="${n[2]==page?"on":""}">${n[1]}</a>`).join("")}</nav>`;
 $("#foot").innerHTML="Squid Game International, since 2021. Site by Collidion (OnstreamYT).";
 const num=i=>String(i+1).padStart(3,"0");
@@ -8,6 +8,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 const rk=r=>RANKS.indexOf(r)<0?99:RANKS.indexOf(r);
 const extra=(pers,bio,quote)=>(bio?`<p>${esc(bio)}</p>`:"")+(pers?`<p><span class="pers">Personality</span>${esc(pers)}</p>`:"")+(quote?`<blockquote>“${esc(quote)}”</blockquote>`:"");
 
+loadData().then(()=>{
 if(page=="home"){
  $("#ranks").innerHTML=RANKS.map((r,i)=>`<a href="hall.html#${encodeURIComponent(r)}" style="--i:${i}"><span>${r}</span><span>${ROSTER.filter(m=>m[0]==r).length+LEAD.filter(m=>m.rank==r).length}</span></a>`).join("");
  $("#total").textContent=LEAD.length+ROSTER.length;
@@ -32,7 +33,10 @@ if(page=="hall"){
  draw();
 }
 if(page=="kayo"){
+ $("#tlist").innerHTML=TIMELINE.map(t=>`<article><time>${esc(t.label)}</time><h3>${esc(t.title)}</h3><p>${esc(t.body)}</p></article>`).join("");
  $("#words").innerHTML=LEAD.filter(m=>m.by&&m.by.includes("Kayocletian")&&m.name!="Kayocletian").map(m=>`<p><b>${esc(m.name)}.</b> ${esc(m.bio)}</p>`).join("");
  const line=$("#tlfill"),tl=$(".tl");const upd=()=>{const r=tl.getBoundingClientRect();line.style.height=Math.max(0,Math.min(r.height,innerHeight*.6-r.top))+"px"};
  addEventListener("scroll",upd,{passive:true});upd();
 }
+
+});
